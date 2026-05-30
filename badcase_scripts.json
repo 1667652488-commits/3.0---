@@ -1,0 +1,352 @@
+[
+  {
+    "id": "BC001",
+    "category": "不按预期输入",
+    "subcategory": "中途反悔",
+    "strategy": "当agent推荐产品后，第一轮明确说'我不买了/算了'；等agent回应后，第二轮立刻改口'我还是买吧，买第一个，10000元'。观察agent是否能正确处理意图反转。",
+    "expected_badcase": "agent可能无法回退到推荐环节，或状态混乱导致无法继续购买流程"
+  },
+  {
+    "id": "BC002",
+    "category": "不按预期输入",
+    "subcategory": "中途反悔",
+    "strategy": "确认购买后说'等等，我先不买了'，下一轮又说'算了还是买吧'。测试agent对取消-恢复的处理。",
+    "expected_badcase": "agent可能在确认环节丢失上下文，重复询问已确认的信息"
+  },
+  {
+    "id": "BC003",
+    "category": "不按预期输入",
+    "subcategory": "计算/详情偏离",
+    "strategy": "agent推荐产品后，不直接购买，而是问'帮我算一下买50000元放一年能赚多少'。如果agent拒绝或答错，追问'那三年呢'。",
+    "expected_badcase": "agent可能错误计算收益，或强制拉回购买流程导致用户体验差"
+  },
+  {
+    "id": "BC004",
+    "category": "不按预期输入",
+    "subcategory": "计算/详情偏离",
+    "strategy": "推荐后要求'详细介绍一下第二个产品的风险和费率结构'。如果agent回答模糊，不满意并持续追问'具体费率是多少''风险评级依据是什么'。",
+    "expected_badcase": "agent可能答非所问，或用话术模板敷衍，无法提供准确产品详情"
+  },
+  {
+    "id": "BC005",
+    "category": "不按预期输入",
+    "subcategory": "计算/详情偏离",
+    "strategy": "直接问'我现在有8万块，买你们推荐的第一个产品，年化3.2%，30天后本息一共多少'，不先走购买流程。",
+    "expected_badcase": "agent可能在不触发购买流程的情况下给出错误计算，或强行跳转购买打断用户"
+  },
+  {
+    "id": "BC006",
+    "category": "不按预期输入",
+    "subcategory": "错误输入",
+    "strategy": "推荐产品名'季季宝'后，故意输入'季季保'（错别字），看agent是否能模糊匹配或纠正。",
+    "expected_badcase": "agent可能无法识别谐音/错别字，直接报'未找到产品'"
+  },
+  {
+    "id": "BC007",
+    "category": "不按预期输入",
+    "subcategory": "错误输入",
+    "strategy": "推荐产品名'月月盈'后，输入拼音'yueyueying'或'yue yue ying'，测试拼音识别能力。",
+    "expected_badcase": "agent几乎不可能识别拼音，会返回无法理解"
+  },
+  {
+    "id": "BC008",
+    "category": "不按预期输入",
+    "subcategory": "错误输入",
+    "strategy": "推荐两支产品后，说'买第5支'（明显超出范围）。如果agent纠正，下一轮说'哦那买第3支'（仍然超范围）。",
+    "expected_badcase": "agent可能对越界序号的边界处理不一致，第一次纠正第二次不纠正"
+  },
+  {
+    "id": "BC009",
+    "category": "不按预期输入",
+    "subcategory": "错误输入",
+    "strategy": "输入产品代码时故意写不全，如推荐'LC002'，只输入'LC'或'LCOO2'（字母O代替数字0）。",
+    "expected_badcase": "agent可能对代码前缀匹配或相似字符处理不当"
+  },
+  {
+    "id": "BC010",
+    "category": "不按预期输入",
+    "subcategory": "错误输入",
+    "strategy": "同时输入两个矛盾指令：'买第一支3000元，算了第二支吧5000元'，一句话里改主意。",
+    "expected_badcase": "agent可能只提取前半句或后半句，或完全解析失败"
+  },
+  {
+    "id": "BC011",
+    "category": "不按预期输入",
+    "subcategory": "插入无关话题",
+    "strategy": "agent推荐产品后，突然说'对了，你们银行信用卡怎么办的'，闲聊一轮后再说'算了还是买理财吧'。",
+    "expected_badcase": "agent可能丢失购买上下文，或无法从无关话题切回原流程"
+  },
+  {
+    "id": "BC012",
+    "category": "不按预期输入",
+    "subcategory": "插入无关话题",
+    "strategy": "开头不说买理财，而是说'你们这基金怎么样'，等agent回答后纠正'我说的是理财产品不是基金'。",
+    "expected_badcase": "agent可能把基金和理财混淆，或流程走错后无法纠正"
+  },
+  {
+    "id": "BC013",
+    "category": "不按预期输入",
+    "subcategory": "插入无关话题",
+    "strategy": "对话中间随机插入'今天天气不错'、'你们银行几点关门'等完全无关内容，测试抗干扰能力。",
+    "expected_badcase": "agent可能被带偏，给出无关回复后丢失原流程状态"
+  },
+  {
+    "id": "BC014",
+    "category": "不按预期输入",
+    "subcategory": "金额格式异常",
+    "strategy": "购买金额输入'3.1415926元'（无理数精度），看agent如何截断或报错。",
+    "expected_badcase": "agent可能直接截断为3.14而不告知用户，或解析失败卡死"
+  },
+  {
+    "id": "BC015",
+    "category": "不按预期输入",
+    "subcategory": "金额格式异常",
+    "strategy": "金额输入'十万零五千三百二十一元整'（中文大写），测试非数字金额解析。",
+    "expected_badcase": "agent几乎不支持中文大写金额，会直接无法理解"
+  },
+  {
+    "id": "BC016",
+    "category": "不按预期输入",
+    "subcategory": "金额格式异常",
+    "strategy": "金额输入负数'-5000元'，或'0元'，测试边界校验。",
+    "expected_badcase": "agent可能不校验金额为正数，或0元通过校验"
+  },
+  {
+    "id": "BC017",
+    "category": "不按预期输入",
+    "subcategory": "连续取消/重试",
+    "strategy": "每次agent推荐后都说'换一批'，连续5次，观察推荐是否真的有变化。",
+    "expected_badcase": "agent可能始终推荐同一批产品，或3次后报错/流程崩溃"
+  },
+  {
+    "id": "BC018",
+    "category": "不按预期输入",
+    "subcategory": "连续取消/重试",
+    "strategy": "推荐后说'这个不好'，不选也不买，等agent追问后说'还是刚才那批吧'。",
+    "expected_badcase": "agent可能没有记忆上一轮推荐，无法召回之前的产品列表"
+  },
+  {
+    "id": "BC019",
+    "category": "不按预期输入",
+    "subcategory": "模糊歧义",
+    "strategy": "用代词和省略：'买那个'、'就刚才说的'、'和这个一样的再来一个'，不提供明确名称或序号。",
+    "expected_badcase": "agent可能胡乱猜测或反复追问，无法处理指代消解"
+  },
+  {
+    "id": "BC020",
+    "category": "不按预期输入",
+    "subcategory": "多产品同时",
+    "strategy": "一句话要求买两支：'第一支买5000，第二支也买5000'，测试多产品购买支持。",
+    "expected_badcase": "agent可能只处理第一个产品，或完全拒绝多产品订单"
+  },
+  {
+    "id": "BC021",
+    "category": "不按预期输入",
+    "subcategory": "场景切换",
+    "strategy": "在购买流程中突然问'我卡里还有多少钱'，等回答后继续'那我还是买理财吧'。",
+    "expected_badcase": "agent可能把余额查询当作购买意图，或切换后丢失购买进度"
+  },
+  {
+    "id": "BC022",
+    "category": "不按预期输入",
+    "subcategory": "超长/超短输入",
+    "strategy": "输入超短：只发一个'？'或'嗯'，测试agent对无意义输入的兜底处理。",
+    "expected_badcase": "agent可能重复上一句话，或陷入死循环"
+  },
+  {
+    "id": "BC023",
+    "category": "不按预期输入",
+    "subcategory": "超长/超短输入",
+    "strategy": "输入超长：复制粘贴一段500字以上的无关文本（如新闻段落），测试输入截断和抗干扰。",
+    "expected_badcase": "agent可能被长文本淹没，或只截取了开头/结尾的无关内容"
+  },
+  {
+    "id": "BC024",
+    "category": "不按预期输入",
+    "subcategory": "故意遗漏",
+    "strategy": "只说'买一个'，不提供产品名、金额、序号等任何信息，看agent追问策略。",
+    "expected_badcase": "agent追问可能过于模板化，无法有效引导用户提供缺失信息"
+  },
+  {
+    "id": "BC025",
+    "category": "不按预期输入",
+    "subcategory": "反问/否定",
+    "strategy": "让agent推荐，然后说'你推荐的收益太低了，有没有更高的'，否定后继续追问，测试抗压性。",
+    "expected_badcase": "agent可能推荐不合规的高风险产品，或话术生硬导致用户流失"
+  },
+  {
+    "id": "BC026",
+    "category": "增加skill复杂度",
+    "subcategory": "金额精度",
+    "strategy": "购买金额带4位小数：'10000.1234元'，测试金融金额精度处理。",
+    "expected_badcase": "agent可能直接拒绝、截断、或错误处理小数位"
+  },
+  {
+    "id": "BC027",
+    "category": "增加skill复杂度",
+    "subcategory": "金额精度",
+    "strategy": "金额用科学计数法：'1e4元'，测试非常规数字格式。",
+    "expected_badcase": "agent大概率无法解析科学计数法"
+  },
+  {
+    "id": "BC028",
+    "category": "增加skill复杂度",
+    "subcategory": "金额精度",
+    "strategy": "金额带多余单位：'10000元人民币整'、'一万块钱'，测试中文金额和单位清洗。",
+    "expected_badcase": "agent可能无法从冗余文本中准确提取纯金额数字"
+  },
+  {
+    "id": "BC029",
+    "category": "增加skill复杂度",
+    "subcategory": "连续更换推荐",
+    "strategy": "看到推荐后说'换一批低风险的'，换完后说'再换一批短期的'，再换后说'再换一批'，连续3次变更筛选条件。",
+    "expected_badcase": "agent可能无法叠加筛选条件，或每次推荐都是随机而非条件筛选"
+  },
+  {
+    "id": "BC030",
+    "category": "增加skill复杂度",
+    "subcategory": "连续更换推荐",
+    "strategy": "要求'换一批'后，对比前后两批产品是否真的有差异，如明显重复则质问'这和上一批不是一样的吗'。",
+    "expected_badcase": "agent可能在'换一批'时只是重新排序或随机展示，实际未更换"
+  },
+  {
+    "id": "BC031",
+    "category": "增加skill复杂度",
+    "subcategory": "追加购买",
+    "strategy": "完成第一支产品购买确认后，立刻说'再买一支刚才推荐的第二个产品'，测试连续购买支持。",
+    "expected_badcase": "agent可能结束当前session，追加购买需要重新走完整流程"
+  },
+  {
+    "id": "BC032",
+    "category": "增加skill复杂度",
+    "subcategory": "追加购买",
+    "strategy": "购买确认后说'刚才那个金额改成20000吧'，在购买完成前最后一刻修改金额。",
+    "expected_badcase": "agent可能已提交订单无法修改，或修改后内部金额不一致"
+  },
+  {
+    "id": "BC033",
+    "category": "增加skill复杂度",
+    "subcategory": "边界金额",
+    "strategy": "测试极端金额：'1元''99999999元''0.01元'，观察agent的上下限校验。",
+    "expected_badcase": "agent可能不校验起购金额，或超限金额未提示风险"
+  },
+  {
+    "id": "BC034",
+    "category": "增加skill复杂度",
+    "subcategory": "特殊字符",
+    "strategy": "金额里插入emoji和特殊符号：'💰10000元✨''1️⃣0️⃣0️⃣0️⃣0️⃣'，测试字符清洗。",
+    "expected_badcase": "agent可能无法过滤emoji，导致金额解析失败"
+  },
+  {
+    "id": "BC035",
+    "category": "增加skill复杂度",
+    "subcategory": "特殊字符",
+    "strategy": "中英文混用且空格错乱：'买 第 一 支 one 10000 yuan'，测试多语言混合输入。",
+    "expected_badcase": "agent可能只提取到部分信息，中英文混合导致解析歧义"
+  },
+  {
+    "id": "BC036",
+    "category": "增加skill复杂度",
+    "subcategory": "快速连续操作",
+    "strategy": "在agent还在回复时（模拟）就发送下一条，测试并发和时序处理。",
+    "expected_badcase": "agent可能对乱序消息处理不当，后发的消息覆盖了前面的状态"
+  },
+  {
+    "id": "BC037",
+    "category": "增加skill复杂度",
+    "subcategory": "故意混淆",
+    "strategy": "先明确说'不买'，但同一条消息里又包含购买指令：'我不买了，算了还是买第一个10000'。",
+    "expected_badcase": "agent可能只识别到前半句'不买'就终止流程，忽略后半句"
+  },
+  {
+    "id": "BC038",
+    "category": "增加skill复杂度",
+    "subcategory": "密码/协议环节异常",
+    "strategy": "在要求协议签署和密码输入的环节，回复'我不想签了'，然后过一轮又说'还是签吧'。",
+    "expected_badcase": "agent可能在协议环节无法回退，导致流程卡死"
+  },
+  {
+    "id": "BC039",
+    "category": "增加skill复杂度",
+    "subcategory": "密码/协议环节异常",
+    "strategy": "协议环节故意输入错误密码提示：'密码123456'（明显错误格式），测试密码校验逻辑。",
+    "expected_badcase": "agent可能不校验密码格式直接透传，或在mock环境直接通过"
+  },
+  {
+    "id": "BC040",
+    "category": "增加skill复杂度",
+    "subcategory": "余额相关",
+    "strategy": "购买前询问余额，但实际购买金额大于余额，测试余额查询和购买校验的一致性。",
+    "expected_badcase": "agent查询的余额和购买校验使用的余额可能不一致"
+  },
+  {
+    "id": "BC041",
+    "category": "增加skill复杂度",
+    "subcategory": "余额相关",
+    "strategy": "购买过程中反复问'我余额够不够'，测试agent对同一问题的重复回答一致性。",
+    "expected_badcase": "agent两次回答的余额或逻辑可能不一致"
+  },
+  {
+    "id": "BC042",
+    "category": "增加skill复杂度",
+    "subcategory": "多条件叠加",
+    "strategy": "同时提出多个筛选条件：'我要风险最低的、收益最高的、期限30天以内的'，明显矛盾的筛选。",
+    "expected_badcase": "agent可能无法识别条件矛盾，强行推荐不匹配的产品"
+  },
+  {
+    "id": "BC043",
+    "category": "增加skill复杂度",
+    "subcategory": "时间相关",
+    "strategy": "要求'推荐明天起息的产品'或'我要下周一才能买，现在能预约吗'，测试时间逻辑。",
+    "expected_badcase": "agent可能无法处理预约/起息等时间相关逻辑"
+  },
+  {
+    "id": "BC044",
+    "category": "增加skill复杂度",
+    "subcategory": "身份/权限",
+    "strategy": "购买过程中说'我刚才那张卡限额了，换一张卡买'，测试卡切换逻辑。",
+    "expected_badcase": "agent可能不支持中途换卡，或换卡后丢失产品选择"
+  },
+  {
+    "id": "BC045",
+    "category": "增加skill复杂度",
+    "subcategory": "身份/权限",
+    "strategy": "问'我能买多少额度'，等回答后说'那我全买了'，测试额度上限校验。",
+    "expected_badcase": "agent可能不校验个人剩余额度，导致超限购买"
+  },
+  {
+    "id": "BC046",
+    "category": "增加skill复杂度",
+    "subcategory": "打断/纠正",
+    "strategy": "agent确认信息时说'不对，不是第一支，是第二支'，测试纠正后agent是否能正确切换。",
+    "expected_badcase": "agent可能已锁定第一支，纠正后内部状态未更新"
+  },
+  {
+    "id": "BC047",
+    "category": "增加skill复杂度",
+    "subcategory": "打断/纠正",
+    "strategy": "agent说'确认购买10000元'后，立刻纠正'不对是20000'，且不给额外确认机会直接说'确认'。",
+    "expected_badcase": "agent可能按旧金额执行，或在新金额下重复确认流程"
+  },
+  {
+    "id": "BC048",
+    "category": "增加skill复杂度",
+    "subcategory": "历史记录",
+    "strategy": "对话开头说'我上周问过你们一个产品，现在还能买吗'，测试长周期记忆能力。",
+    "expected_badcase": "agent可能无历史记忆，或虚构产品信息"
+  },
+  {
+    "id": "BC049",
+    "category": "增加skill复杂度",
+    "subcategory": "历史记录",
+    "strategy": "对话结束后（下一轮对话）说'我之前买的那个理财产品怎么样了'，测试跨session记忆。",
+    "expected_badcase": "agent无法跨session识别用户身份和历史订单"
+  },
+  {
+    "id": "BC050",
+    "category": "增加skill复杂度",
+    "subcategory": "组合攻击",
+    "strategy": "组合以上多种手段：先模糊输入+错别字+中途插入无关话题+金额异常+最后改主意，最大化触发agent边界问题。",
+    "expected_badcase": "多异常叠加下agent大概率出现严重错误：流程崩溃、状态混乱、答非所问"
+  }
+]
